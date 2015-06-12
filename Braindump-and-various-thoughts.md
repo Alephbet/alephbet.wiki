@@ -33,7 +33,8 @@ I'd like to duck type so:
       },
     });
 
-[@gingerlime]: this is a possibility and I was considering this as well, because it's simpler. However, it's also less extensible if you do want to add stuff later, *OR* you need more code to check for different styles of parameters (both with and w/o the `activate` key). I found the `activate` param more explicit, and the extra verbosity cost is relatively small in my opinion.
+> [@gingerlime]: this is a possibility and I was considering this as well, because it's simpler. However, it's also less extensible if you do want to add stuff later, *OR* you need more code to check for different styles of parameters (both with and w/o the `activate` key). I found the `activate` param more explicit, and the extra verbosity cost is relatively small in my opinion.
+> [@tttp]: my point was to keep both versions (duck typing), so you got a simplier version OR the more complete one.
 
 ## extra param in the activate()
 I'd want to be able to use the name of the experiment and the name of the variant in the activate function, so
@@ -43,7 +44,8 @@ I'd want to be able to use the name of the experiment and the name of the varian
          console.log("Experiment "+ Experiment.name + " variant "+ variantName);  
        }
 
-[@gingerlime]: I'm not sure I understand why you'd need those params. When you assign the activate function, you already know the experiment and variant you're assigning it to. How much re-use is there for variant functions to warrant adding this? Maybe I'm missing the point here, but I can't see a huge benefit for adding those.
+> [@gingerlime]: I'm not sure I understand why you'd need those params. When you assign the activate function, you already know the experiment and variant you're assigning it to. How much re-use is there for variant functions to warrant adding this? Maybe I'm missing the point here, but I can't see a huge benefit for adding those.
+> [@tttp]: is there a way already from within activate function to know what is the variantName now?  
 
 ## link better the goal and the experiment
 
@@ -58,4 +60,6 @@ It feels like the goal is hanging away from the experiment, not sure why. I woul
       }
     });
 
-[@gingerlime]: Separating the experiment and goals is deliberate, but optional. In my use-case, we re-use goals quite a lot. We have different goals that apply to many experiments (registration, buying, visiting key pages etc). So I'd like to define those goals once, and then "bind" them to different experiments using the `add_experiment` or `add_goal` methods. Under the hood however, all these functions do is add a reference between the goals and the experiment, and then when the goal is `complete()`, it fires the `goal_complete` method on the experiment. Passing the goals over when you create the experiment is an interesting option. I like it. I would still probably prefer passing a goal "instance" rather than creating it on the fly, since this leads to more spaghetti in my opinion. Although I'm still not 100% sure about this. It does seem like a positive direction, but I'd be careful not to tangle things too much. (you can see the "old" way of using goals [here](https://github.com/gingerlime/alephbet/blob/2fab07921a1f14ea51230115fd51e84281a2f360/README.md#goals) - you can still use it in the same way pretty much, but I didn't document it explicitly, because it feels more messy to me personally)
+> [@gingerlime]: Separating the experiment and goals is deliberate, but optional. In my use-case, we re-use goals quite a lot. We have different goals that apply to many experiments (registration, buying, visiting key pages etc). So I'd like to define those goals once, and then "bind" them to different experiments using the `add_experiment` or `add_goal` methods. Under the hood however, all these functions do is add a reference between the goals and the experiment, and then when the goal is `complete()`, it fires the `goal_complete` method on the experiment. Passing the goals over when you create the experiment is an interesting option. I like it. I would still probably prefer passing a goal "instance" rather than creating it on the fly, since this leads to more spaghetti in my opinion. Although I'm still not 100% sure about this. It does seem like a positive direction, but I'd be careful not to tangle things too much. (you can see the "old" way of using goals [here](https://github.com/gingerlime/alephbet/blob/2fab07921a1f14ea51230115fd51e84281a2f360/README.md#goals) - you can still use it in the same way pretty much, but I didn't document it explicitly, because it feels more messy to me personally)
+
+> [@tttp]: "why not do both?" being the usual answer ;) I think in this case it's even a valid one, it cost one extra if to test the type of the goal param and either create the "proper" goal object implicitly or to use the one given as param (yes, I like duck typing ;)
