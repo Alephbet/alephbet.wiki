@@ -5,33 +5,33 @@ While I'm discovering alephet, I'm going to write down here all the things that 
 
 # defining a goal
 
-`var button_color_experiment = new AlephBet.Experiment({`
-  `name: 'button color',  // the name of this experiment; required.`
-  `variants: {  // variants for this experiment; required.`
-    `blue: {`
-      `activate: function() {  // activate function to execute if variant is selected`
-        `$('#my-btn').attr('style', 'color: blue;');`
-      `}`
-    `},`
-    `red: {`
-      `activate: function() {`
-        `$('#my-btn').attr('style', 'color: red;');`
-      `}`
-    `}`
-  `},`
-`});`
+`var button_color_experiment = new AlephBet.Experiment({
+  `name: 'button color',  // the name of this experiment; required.
+  `variants: {  // variants for this experiment; required.
+    `blue: {
+      `activate: function() {  // activate function to execute if variant is selected
+        `$('#my-btn').attr('style', 'color: blue;');
+      `}
+    `},
+    `red: {
+      `activate: function() {
+        `$('#my-btn').attr('style', 'color: red;');
+      `}
+    `}
+  `},
+`});
 
 ##Are they other stuff that can be put in each variant beside the activate? 
 
 I'd like to duck type so:
 
-`var button_color_experiment = new AlephBet.Experiment({`
-  `name: 'button color',  // the name of this experiment; required.`
-  `variants: {  // variants for this experiment; required.`
-    `blue: function() {  $('#my-btn').attr('style', 'color: blue;');` },
-    `red: function() {  $('#my-btn').attr('style', 'color: blue;');` }
-  `},`
-`});`
+`var button_color_experiment = new AlephBet.Experiment({
+  `name: 'button color',  // the name of this experiment; required.
+  `variants: {  // variants for this experiment; required.
+    `blue: function() {  $('#my-btn').attr('style', 'color: blue;'); },
+    `red: function() {  $('#my-btn').attr('style', 'color: blue;'); }
+  `},
+`});
 
 ## extra param in the activate()
 I'd want to be able to use the name of the experiment and the name of the variant in the activate function, so
@@ -46,14 +46,14 @@ I'd want to be able to use the name of the experiment and the name of the varian
 It feels like the goal is hanging away from the experiment, not sure why. I would find clearer to have
 
 
-`var button_color_experiment = new AlephBet.Experiment({`
-  `name: 'button color',  // the name of this experiment; required.`
+`var button_color_experiment = new AlephBet.Experiment({
+  `name: 'button color',  // the name of this experiment; required.
   `variants: {  // variants for this experiment... }
   `goals: {  
      'button clicked': function (goalName,complete) { $('#my-btn').on("click", function() {complete()}:}
      }
 
-  `},`
-`});`
+  `},
+`});
 
 
