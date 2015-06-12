@@ -50,7 +50,7 @@ It feels like the goal is hanging away from the experiment, not sure why. I woul
       name: 'button color',  // the name of this experiment; required.
       variants: {  // variants for this experiment... }
       goals: {  
-        'button clicked': function (goalName,complete) { $('#my-btn').on("click", function() {complete()}:}
+        'button clicked': function (goal) { $('#my-btn').on("click", function() {goal.complete()}:}
       }
     });
 
