@@ -5,21 +5,21 @@ While I'm discovering alephet, I'm going to write down here all the things that 
 
 # existing syntax (the example)
 
-   var button_color_experiment = new AlephBet.Experiment({
-     name: 'button color',  // the name of this experiment; required.
-     variants: {  // variants for this experiment; required.
-        blue: {
-          activate: function() {  // activate function to execute if variant is selected
-            $('#my-btn').attr('style', 'color: blue;');
-          }
-       },
-       red: {
-         activate: function() {
-          $('#my-btn').attr('style', 'color: red;');
-          }
-       }
-     }
-   });
+    var button_color_experiment = new AlephBet.Experiment({
+      name: 'button color',  // the name of this experiment; required.
+      variants: {  // variants for this experiment; required.
+         blue: {
+           activate: function() {  // activate function to execute if variant is selected
+             $('#my-btn').attr('style', 'color: blue;');
+           }
+        },
+        red: {
+          activate: function() {
+           $('#my-btn').attr('style', 'color: red;');
+           }
+        }
+      }
+    });
 
 ##Are they other stuff that can be put in each variant beside the activate? 
 
@@ -46,12 +46,12 @@ I'd want to be able to use the name of the experiment and the name of the varian
 It feels like the goal is hanging away from the experiment, not sure why. I would find clearer to have
 
 
-   var button_color_experiment = new AlephBet.Experiment({
-     name: 'button color',  // the name of this experiment; required.
-     variants: {  // variants for this experiment... }
-     goals: {  
+    var button_color_experiment = new AlephBet.Experiment({
+      name: 'button color',  // the name of this experiment; required.
+      variants: {  // variants for this experiment... }
+      goals: {  
         'button clicked': function (goalName,complete) { $('#my-btn').on("click", function() {complete()}:}
-     }
-   });
+      }
+    });
 
 
