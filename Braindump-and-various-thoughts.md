@@ -34,6 +34,7 @@ I'd like to duck type so:
     });
 
 > [@gingerlime]: this is a possibility and I was considering this as well, because it's simpler. However, it's also less extensible if you do want to add stuff later, *OR* you need more code to check for different styles of parameters (both with and w/o the `activate` key). I found the `activate` param more explicit, and the extra verbosity cost is relatively small in my opinion.
+
 > [@tttp]: my point was to keep both versions (duck typing), so you got a simplier version OR the more complete one.
 
 ## extra param in the activate()
@@ -45,6 +46,7 @@ I'd want to be able to use the name of the experiment and the name of the varian
        }
 
 > [@gingerlime]: I'm not sure I understand why you'd need those params. When you assign the activate function, you already know the experiment and variant you're assigning it to. How much re-use is there for variant functions to warrant adding this? Maybe I'm missing the point here, but I can't see a huge benefit for adding those.
+
 > [@tttp]: is there a way already from within activate function to know what is the variantName now?  
 
 ## link better the goal and the experiment
