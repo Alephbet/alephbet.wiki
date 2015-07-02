@@ -33,3 +33,33 @@ $(function() {
   if (window.location.href.match(/\/$/)) visited_homepage.complete();
 });
 ```
+
+## Redirects
+
+In some cases, you'd like to redirect users assigned to one variant to a different page. Say, one variant shows the regular registration page, and another variant shows your new one. In this case, you'd want to do the following:
+
+1. Redirect as fast as possible. i.e. In this case, *don't* wait for DOM load to complete (see above).
+2. To make sure users won't see a flash of the page you're redirecting from, you should try to hide the content. Whilst the redirect happens as quickly as possible, the browser keeps loading the page.
+
+Here's an example snippet
+
+```javascript
+var hide_page = function() {
+  // note: we're using plain-javascript here to avoid waiting for jQuery to load
+  var style = document.createElement('style');
+  style.setAttribute('type', 'text/css');
+  style.innerHTML = 'body{ display:none; visibility:hidden; }';
+  document.head.appendChild(style);
+};
+
+var redirect_experiment = new AlephBet.Experiment({
+  name: 'my redirect experiment',
+  variants: {
+    original: function() { /* do nothing */ },
+    redirect: function() {
+      window.location = '/new/page';
+      hide_page();
+    }
+  }
+});
+```
