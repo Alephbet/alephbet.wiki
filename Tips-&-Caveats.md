@@ -39,9 +39,10 @@ $(function() {
 In some cases, you'd like to redirect users assigned to one variant to a different page. Say, one variant shows the regular registration page, and another variant shows your new one. In this case, you'd want to do the following:
 
 1. Redirect as fast as possible. i.e. In this case, *don't* wait for DOM load to complete (see above).
-2. To make sure users won't see a flash of the page you're redirecting from, you should try to hide the content. Whilst the redirect happens as quickly as possible, the browser keeps loading the page.
+2. Whilst you do want to redirect fast, you don't want to lose the tracking event. Otherwise, your experiment will show less participants than you actually had. When you redirect, your tracking adapter might not have a chance to send the event.
+3. To make sure users won't see a flash of the page you're redirecting *from*, you should try to hide the content. However fast the redirect happens, the browser keeps loading the page.
 
-Here's an example snippet
+Here's an example snippet explaining how to deal with this
 
 ```javascript
 var hide_page = function() {
@@ -55,10 +56,20 @@ var hide_page = function() {
 var redirect_experiment = new AlephBet.Experiment({
   name: 'my redirect experiment',
   variants: {
-    original: function() { /* do nothing */ },
-    redirect: function() {
-      window.location = '/new/page';
-      hide_page();
+    original: {
+      activate: function() { /* do nothing */ }
+    },
+    redirect: {
+      activate: function(experiment) {
+        var timeout = 0;
+        // check if this is the first time we activate this user
+        if (typeof experiment.get_stored_variant() === 'undefined') {        
+          // we allow 1 second delay to make sure the tracking event gets sent
+          timeout = 1000;
+        }
+        setTimeout(function () { window.location = '/new/page'; }, timeout);
+        hide_page();
+      }
     }
   }
 });
