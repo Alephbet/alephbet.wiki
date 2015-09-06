@@ -36,6 +36,8 @@ $(function() {
 
 ## Redirects
 
+(see PersistentQueueGoogleAnalyticsAdapter below for a potentially more reliable solution)
+
 In some cases, you'd like to redirect users assigned to one variant to a different page. Say, one variant shows the regular registration page, and another variant shows your new one. In this case, you'd want to do the following:
 
 1. Redirect as fast as possible. i.e. In this case, *don't* wait for DOM load to complete (see above).
@@ -74,3 +76,25 @@ var redirect_experiment = new AlephBet.Experiment({
   }
 });
 ```
+
+## PersistentQueueGoogleAnalyticsAdapter
+
+Version 0.8.0 introduced a new (optional) tracking adapter: *PersistentQueueGoogleAnalyticsAdapter* which can help reduce the number of events that might get "lost", primarily in cases like button clicks or redirects. Note that this adapter works with Google Analytics, but a similar adapter can be developed for other trackers.
+
+Before an event gets sent to the tracker, it is stored in a queue with a dynamic unique id (uuid). When events are flushed from the queue (either immediately or when the adapter is loaded), the queue is checked, and events are only cleared once a callback is triggered. Callbacks are registered for each uuid independently.
+
+This ensures that events won't get lost and are guaranteed to arrive to the tracker.
+
+To use this adapter, simply use something like this for your experiment:
+
+```javascript
+var myExperiment = new AlephBet.Experiment({
+  name: 'my experiment',
+  tracking_adapter: new AlephBet.PersistentQueueGoogleAnalyticsAdapter,
+  // ...
+});
+```
+
+The downside for using this adapter is that whilst events won't get lost, there's a chance that events will be recorded more than once. This might happen if the callback fails to trigger before a redirect, for example. To ensure you see accurate event counts on Google Analytics, you can use the *Unique Events* count though, so any duplicates will be consolidated by Google Analytics for you.
+
+Note this tracker is still experimental, and hence not the default for AlephBet.
