@@ -36,7 +36,7 @@ $(function() {
 
 ## Redirects
 
-(see PersistentQueueGoogleAnalyticsAdapter below for a potentially more reliable solution)
+(see [Persistent Queue Adapters](#persistent-queue-adapters)  below for a potentially more reliable solution)
 
 In some cases, you'd like to redirect users assigned to one variant to a different page. Say, one variant shows the regular registration page, and another variant shows your new one. In this case, you'd want to do the following:
 
