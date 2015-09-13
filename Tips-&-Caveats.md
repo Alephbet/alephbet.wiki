@@ -77,7 +77,10 @@ var redirect_experiment = new AlephBet.Experiment({
 });
 ```
 
-## PersistentQueueGoogleAnalyticsAdapter
+## Persistent Queue Adapters
+Note that these adapters are still experimental, and hence not the default for AlephBet. They do however give much stronger eventual data consistency and should increase accuracy.
+
+### PersistentQueueGoogleAnalyticsAdapter
 
 Version 0.8.0 introduced a new (optional) tracking adapter: *PersistentQueueGoogleAnalyticsAdapter* which can help reduce the number of events that might get "lost", primarily in cases like button clicks or redirects. Note that this adapter works with Google Analytics, but a similar adapter can be developed for other trackers.
 
@@ -97,4 +100,29 @@ var myExperiment = new AlephBet.Experiment({
 
 The downside for using this adapter is that whilst events won't get lost, there's a chance that events will be recorded more than once. This might happen if the callback fails to trigger before a redirect, for example. To ensure you see accurate event counts on Google Analytics, you can use the *Unique Events* count though, so any duplicates will be consolidated by Google Analytics for you.
 
-Note this tracker is still experimental, and hence not the default for AlephBet.
+### PersistentQueueKeenAdapter
+
+Version 0.9.0 introduced a new (optional) tracking adapter: *PersistentQueueKeenAdapter*, similar to the persistent queue adapter for Google.
+
+To use this adapter, use something like this for your experiment:
+
+```javascript
+var keen_client = new Keen({ /* your keen.io projectId and writeKey */});
+
+var myExperiment = new AlephBet.Experiment({
+  name: 'my experiment',
+  tracking_adapter: new AlephBet.PersistentQueueKeenAdapter(keen_client),
+  // ...
+});
+```
+
+The adapter will create an event collection for each experiment (using the experiment name). The event data will include:
+
+```
+{"variant": "...",  // name of the variant picked
+ "event": "...",  // goal name OR 'participate'
+ "uuid": "..."  // unique id for each event
+}
+```
+
+The `uuid` field should be used to report data from keen.io using [`count_unique`](https://keen.io/docs/api/#count-unique). Note that it should work reliably both with unique goals and non-unique goals. Alephbet will generate a new event for goals which are set as `unique: false` for you. 
