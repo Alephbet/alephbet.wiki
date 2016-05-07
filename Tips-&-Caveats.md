@@ -80,6 +80,10 @@ var redirect_experiment = new AlephBet.Experiment({
 ## Persistent Queue Adapters
 Note that these adapters are still experimental, and hence not the default for AlephBet. They do however give much stronger eventual data consistency and should increase accuracy.
 
+### GimelAdapter
+
+Take a look at AlephBet's sister project: [Gimel](https://github.com/Alephbet/gimel) - an open-source, self-hosted A/B testing backend using AWS Lambda + Redis HyperLogLog.
+
 ### PersistentQueueGoogleAnalyticsAdapter
 
 Version 0.8.0 introduced a new (optional) tracking adapter: *PersistentQueueGoogleAnalyticsAdapter* which can help reduce the number of events that might get "lost", primarily in cases like button clicks or redirects. Note that this adapter works with Google Analytics, but a similar adapter can be developed for other trackers.
