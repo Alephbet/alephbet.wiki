@@ -25,11 +25,11 @@ With this in mind, Alephbet now supports user-based experiments. To do this, Ale
 There are a couple of limitations with this approach: 
 
 1. Some experiments are designed for visitors, before they register. This approach won't work in those cases. Experiments that employ user-based tracking must target **only already-identified users**.
-2. Not all backends support uuids. [Gimel](https://github.com/Alephbet/gimel) does. And so does Keen.io. Google Analytics internally counts unique events, so I'm not sure if it can work with a custom uuid(?)
+2. Not all backends support uuids. [Gimel](https://github.com/Alephbet/gimel) and [Lamed](https://github.com/Alephbet/lamed) do. And so does Keen.io. Google Analytics internally counts unique events, so I'm not sure if it can work with a custom uuid(?)
 
 ## Usage
 
-If you're using [Gimel](https://github.com/Alephbet/gimel), or keen.io - the build-in tracking adapter supports user-based experiments out of the box (as of v0.15.0).
+If you're using [Gimel](https://github.com/Alephbet/gimel), [Lamedhttps://github.com/Alephbet/lamed), or keen.io - the build-in tracking adapter supports user-based experiments out of the box (as of v0.15.0).
 
 Simply pass a `user_id` to your experiment, e.g.
 
