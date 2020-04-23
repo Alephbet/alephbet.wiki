@@ -29,7 +29,7 @@ There are a couple of limitations with this approach:
 
 ## Usage
 
-If you're using [Gimel](https://github.com/Alephbet/gimel), [Lamedhttps://github.com/Alephbet/lamed), or keen.io - the build-in tracking adapter supports user-based experiments out of the box (as of v0.15.0).
+If you're using [Gimel](https://github.com/Alephbet/gimel), [Lamed](https://github.com/Alephbet/lamed), or keen.io - the build-in tracking adapter supports user-based experiments out of the box (as of v0.15.0).
 
 Simply pass a `user_id` to your experiment, e.g.
 
