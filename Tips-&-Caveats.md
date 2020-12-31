@@ -9,11 +9,13 @@ Whilst you can create and run AlephBet experiment anywhere, it's probably best t
 An example:
 
 ```javascript
-var visited_homepage = new AlephBet.Goal('visited home page');
+import {Experiment, Goal} from "alephbet"
+
+const visited_homepage = new Goal('visited home page');
 
 // defining the experiment after DOM was loaded
 $(function() {
-  var experiment = new AlephBet.Experiment({ /* ... */ });
+  const experiment = new Experiment({ /* ... */ });
   experiment.add_goal(visited_homepage);
 });
 
@@ -24,11 +26,12 @@ if (window.location.href.match(/\/$/)) visited_homepage.complete();
 Wrapping both goals and experiments inside the ready state function should fit most use-cases and be safe. So the example above should look like this:
 
 ```javascript
+import {Experiment, Goal} from "alephbet"
 
 // defining the experiment after DOM was loaded
 $(function() {
-  var visited_homepage = new AlephBet.Goal('visited home page');
-  var experiment = new AlephBet.Experiment({ /* ... */ });
+  const visited_homepage = new Goal('visited home page');
+  const experiment = new Experiment({ /* ... */ });
   experiment.add_goal(visited_homepage);
   if (window.location.href.match(/\/$/)) visited_homepage.complete();
 });
@@ -47,7 +50,9 @@ In some cases, you'd like to redirect users assigned to one variant to a differe
 Here's an example snippet explaining how to deal with this
 
 ```javascript
-var hide_page = function() {
+import {Experiment} from "alephbet"
+
+const hide_page = function() {
   // note: we're using plain-javascript here to avoid waiting for jQuery to load
   var style = document.createElement('style');
   style.setAttribute('type', 'text/css');
@@ -55,7 +60,7 @@ var hide_page = function() {
   document.head.appendChild(style);
 };
 
-var redirect_experiment = new AlephBet.Experiment({
+const redirect_experiment = new Experiment({
   name: 'my redirect experiment',
   variants: {
     original: {
@@ -63,7 +68,7 @@ var redirect_experiment = new AlephBet.Experiment({
     },
     redirect: {
       activate: function(experiment) {
-        var timeout = 0;
+        let timeout = 0;
         // check if this is the first time we activate this user
         if (typeof experiment.get_stored_variant() === 'undefined') {        
           // we allow 1 second delay to make sure the tracking event gets sent
@@ -95,9 +100,11 @@ This ensures that events won't get lost and are guaranteed to arrive to the trac
 To use this adapter, simply use something like this for your experiment:
 
 ```javascript
-var myExperiment = new AlephBet.Experiment({
+import {Experiment, PersistentQueueGoogleAnalyticsAdapter} from "alephbet"
+
+const myExperiment = new Experiment({
   name: 'my experiment',
-  tracking_adapter: new AlephBet.PersistentQueueGoogleAnalyticsAdapter,
+  tracking_adapter: new PersistentQueueGoogleAnalyticsAdapter,
   // ...
 });
 ```
@@ -111,11 +118,13 @@ Version 0.9.0 introduced a new (optional) tracking adapter: *PersistentQueueKeen
 To use this adapter, use something like this for your experiment:
 
 ```javascript
+import {Experiment, PersistentQueueKeenAdapter} from "alephbet"
+
 var keen_client = new Keen({ /* your keen.io projectId and writeKey */});
 
-var myExperiment = new AlephBet.Experiment({
+var myExperiment = new Experiment({
   name: 'my experiment',
-  tracking_adapter: new AlephBet.PersistentQueueKeenAdapter(keen_client),
+  tracking_adapter: new PersistentQueueKeenAdapter(keen_client),
   // ...
 });
 ```
