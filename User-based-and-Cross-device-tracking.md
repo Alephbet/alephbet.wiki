@@ -34,7 +34,9 @@ If you're using [Gimel](https://github.com/Alephbet/gimel), [Lamed](https://gith
 Simply pass a `user_id` to your experiment, e.g.
 
 ```javascript
-var button_color_experiment = new AlephBet.Experiment({
+import {Experiment} from "alephbet"
+
+const button_color_experiment = new Experiment({
   name: 'button color',
   user_id: get_user_id(),  // pass over the unique user id bound to this experiment
   trigger: function() {
@@ -56,12 +58,14 @@ It's easiest to explain why with a few examples
 ### Example 1: mixing visitors and logged-in users
 
 ```javascript
-var experiment = new AlephBet.Experiment({
+import {Experiment, Goal} from "alephbet"
+
+const experiment = new Experiment({
   name: 'my experiment',
   user_id: get_user_id(),  // pass over the unique user id bound to this experiment
 });
 
-var goal = new AlephBet.Goal('clicked on button');
+const goal = new Goal('clicked on button');
 experiment.add_goal(goal);
 ```
 
@@ -76,13 +80,15 @@ To resolve this, make sure you use a trigger function that checks the `user_id`,
 ### Example 2: registered user who logs out and continues to use your website
 
 ```javascript
-var experiment = new AlephBet.Experiment({
+import {Experiment, Goal} from "alephbet"
+
+const experiment = new Experiment({
   name: 'my experiment',
   trigger: function() { return get_user_id(); },
   user_id: get_user_id(),  // pass over the unique user id bound to this experiment
 });
 
-var goal = new AlephBet.Goal('clicked on button');
+const goal = new Goal('clicked on button');
 experiment.add_goal(goal);
 ```
 
